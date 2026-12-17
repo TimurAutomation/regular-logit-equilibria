@@ -1,0 +1,64 @@
+{
+  "unified": {
+    "title": "Directed Weak Coupling and Growth of Regular Logit Equilibria",
+    "version": "1.0.0",
+    "resource_type": "publication",
+    "record_id": "25325895",
+    "version_index": 1,
+    "created_date": "2026-12-17",
+    "manuscript_revision_date": "2026-12-18",
+    "author": {
+      "name": "Timur Bakhodirkhodzhaev",
+      "orcid": "https://orcid.org/0009-0009-0068-8582"
+    },
+    "licenses": {
+      "manuscript": "CC-BY-4.0",
+      "original_verification_code": "Apache-2.0"
+    },
+    "keywords": [
+      "logit quantal response equilibrium",
+      "bimatrix games",
+      "equilibrium multiplicity",
+      "directed coupling",
+      "Nash subgames",
+      "singular perturbations",
+      "support enumeration",
+      "game theory",
+      "asymptotic growth",
+      "rational arithmetic"
+    ],
+    "msc2020": [
+      "91A05",
+      "91A10"
+    ],
+    "repository": "https://github.com/TimurAutomation/regular-logit-equilibria",
+    "doi": "10.5281/zenodo.25325895",
+    "localized_metadata": {
+      "en": {
+        "title": "Directed Weak Coupling and Growth of Regular Logit Equilibria",
+        "keywords": [
+          "logit quantal response equilibrium",
+          "bimatrix games",
+          "equilibrium multiplicity",
+          "directed coupling",
+          "Nash subgames",
+          "singular perturbations",
+          "support enumeration",
+          "game theory",
+          "asymptotic growth",
+          "rational arithmetic"
+        ]
+      }
+    },
+    "discovery": {
+      "scholar": {
+        "landing_url_planned": "https://timurautomation.github.io/mathematical-proofs/regular-logit-equilibria/",
+        "pdf_url_planned": "https://timurautomation.github.io/mathematical-proofs/regular-logit-equilibria/Regular-Logit-Equilibria.pdf"
+      }
+    },
+    "artifacts": {
+      "reader": "Regular-Logit-Equilibria.pdf",
+      "proof_archive": "Logit-Proof-materials.zip"
+    }
+  }
+}

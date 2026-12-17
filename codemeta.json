@@ -1,0 +1,32 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Verification software for Directed Weak Coupling and Growth of Regular Logit Equilibria",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Timur",
+      "familyName": "Bakhodirkhodzhaev",
+      "@id": "https://orcid.org/0009-0009-0068-8582"
+    }
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Directed Weak Coupling and Growth of Regular Logit Equilibria",
+    "identifier": "10.5281/zenodo.25325895",
+    "url": "https://doi.org/10.5281/zenodo.25325895",
+    "version": "1.0.0",
+    "author": [
+      {
+        "@type": "Person",
+        "givenName": "Timur",
+        "familyName": "Bakhodirkhodzhaev",
+        "@id": "https://orcid.org/0009-0009-0068-8582"
+      }
+    ]
+  }
+}

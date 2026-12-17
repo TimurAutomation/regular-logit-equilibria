@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the article using the preferred citation."
+title: "Directed Weak Coupling and Growth of Regular Logit Equilibria"
+type: software
+authors:
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+    orcid: "https://orcid.org/0009-0009-0068-8582"
+preferred-citation:
+  type: article
+  title: "Directed Weak Coupling and Growth of Regular Logit Equilibria"
+  authors:
+    - family-names: Bakhodirkhodzhaev
+      given-names: Timur
+      orcid: "https://orcid.org/0009-0009-0068-8582"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25325895"
+  url: "https://doi.org/10.5281/zenodo.25325895"

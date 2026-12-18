@@ -1,4 +1,9 @@
 # Directed Weak Coupling and Growth of Regular Logit Equilibria
+
+The six-coordinate module gives at least 1,805 regular solutions and supplies the growth bound. A separate exact certificate establishes at least 1,861 regular logit equilibria in the stated rational seven-action game.
+
+## Reproduce the checks
+
 Requires Python 3 and only its standard library. Run from an extracted copy.
 Download and extract [Logit-Proof-materials.zip](Logit-Proof-materials.zip), then run these commands from the extracted directory with the supplied JSON inputs:
 

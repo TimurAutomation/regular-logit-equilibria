@@ -1,0 +1,11 @@
+{
+  "status": "INDEPENDENT_BOUNDARY_NASH_PASS",
+  "test_a": "1/10^60",
+  "overdetermined": 1572,
+  "balanced": 923,
+  "nash": 57,
+  "positive_both": 56,
+  "all_supports_and_signs_match": true,
+  "degenerate_control_rejected": true,
+  "input_sha256": "ed7efdcf2d4e0de950423a46d96b3ee14a2331054d2dbc37f314da803e5eecce"
+}

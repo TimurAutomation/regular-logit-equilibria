@@ -1,0 +1,16 @@
+{
+  "status": "BOUNDARY_AND_INTERIOR_QUANTITATIVE_PASS",
+  "actions": 7,
+  "N": "10000000000000",
+  "H": "1000000000000000",
+  "interior_module_roots": 1805,
+  "additional_boundary_roots": 56,
+  "regular_lower": 1861,
+  "det_coefficient_bound": "40320000000000000000000000000",
+  "box_radius": "a^20",
+  "positive_gap_lower": "a^9",
+  "preconditioner_upper": "a^-10",
+  "perturbation_C1_upper": "a^90",
+  "input_sha256": "ed7efdcf2d4e0de950423a46d96b3ee14a2331054d2dbc37f314da803e5eecce",
+  "insufficient_exponent_rejected": true
+}

@@ -1,0 +1,12 @@
+{
+  "status": "GENERIC_EXACT_COUNT_HYPOTHESES_PASS",
+  "counts": {
+    "all": 602,
+    "balanced_invertible": 140,
+    "balanced_positive": 95,
+    "unbalanced_excluded": 462,
+    "balanced_nonpositive": 45
+  },
+  "bad": [],
+  "counted_lower": 1805
+}

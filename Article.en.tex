@@ -9,6 +9,7 @@
 \hypersetup{pdftitle={Directed Weak Coupling and Growth of Regular Logit Equilibria}, pdfauthor={Timur Bakhodirkhodzhaev}, pdfsubject={Game theory and equilibrium multiplicity; DOI 10.5281/zenodo.25325895}, pdfkeywords={logit quantal response equilibrium, bimatrix games, Nash equilibria, directed coupling, singular perturbation, asymptotic growth}}
 \usepackage{fontspec,needspace}
 \setmainfont{lmroman12-regular.otf}[BoldFont=lmroman12-bold.otf,ItalicFont=lmroman12-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmroman12-regular.otf}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}\setlength{\emergencystretch}{3em}\widowpenalty=3000\clubpenalty=3000
 \DeclareMathSizes{11}{11}{8}{6}\hypersetup{hyperfootnotes=false}
 \begin{document} 
@@ -41,37 +42,67 @@ Let \(W,Z\) be \(k\times k\) matrices with zero diagonals and positive off-diago
 \]
 At \(a=0\) each independent pair has at least three simple solutions. For completeness, elimination gives \(q=e^{-8p}\) and \(f(p)=\log p+8e^{-8p}\). Its derivative multiplied by \(p\) is \(1-64pe^{-8p}\), with at most two zeros, as \(pe^{-8p}\) first increases and then decreases. There is a root in each of \((0,1/8)\), \((1/8,1/2)\), and \((1/2,1)\): the respective finite endpoint signs at \(1/8,1/2,1\) are positive, negative, positive. Thus, the three distinct roots are simple by Rolle's theorem. The implicit function theorem preserves \(3^k\) regular product roots for small \(a>0\).
 
-For disjoint nonempty \(P,Q\subseteq\{1,\ldots,k\}\) of equal size, count a pair only when both cross matrices \(W_{PQ},Z_{QP}\) are invertible and
+% EXPOSITION-BEGIN scalar-signs
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\small
+\begin{tabular}{c|c|c|c|c}
+Test point & \(p\to0^+\) & \(p=1/8\) & \(p=1/2\) & \(p=1\)\\ \hline
+Sign of \(f(p)\) & \( -\) & \(+\) & \(-\) & \(+\)
+\end{tabular}\par
+\smallskip
+\textbf{Scalar sign chart.} Each sign change gives a root in the interval between consecutive columns. The derivative argument above establishes simplicity.
+\end{minipage}\end{center}
+% EXPOSITION-END scalar-signs
+\textbf{Choosing supports.} For disjoint nonempty \(P,Q\subseteq\{1,\ldots,k\}\) of equal size, count a pair only when both cross matrices \(W_{PQ},Z_{QP}\) are invertible and
 \[
    v=(W_{PQ})^{-1}\mathbf1>0,\qquad u=(Z_{QP})^{-1}\mathbf1>0
 \]
-hold coordinatewise. For each such pair, set \(\alpha^*=W_{:Q}v\), \(\beta^*=Z_{:P}u\). At every inactive index \(i\notin P\cup Q\), count a neutral choice, a \(p\)-dominant choice if \(\alpha_i^*<1\), and a \(q\)-dominant choice if \(\beta_i^*<1\). Their choices multiply across inactive indices. We now show every choice contributes a regular positive solution, without claiming there are no other solutions.
+hold coordinatewise. For each such pair, set \(\alpha^*=W_{:Q}v\), \(\beta^*=Z_{:P}u\). At every inactive index \(i\notin P\cup Q\), count a neutral choice, a \(p\)-dominant choice if \(\alpha_i^*<1\), and a \(q\)-dominant choice if \(\beta_i^*<1\). Their choices multiply across inactive indices. Each choice gives a regular positive solution by the continuation argument below. Completeness is proved under the additional hypotheses of Theorem~\ref{thm:exact}.
 
-Put \(L=\log(1/a)\), \(K=L/a\), and adjoin field variables \(\alpha=Wq/K,\ \beta=Zp/K\). At \(i\in P\) set \(p_i=KU_i\), \(q_i=\exp(L\beta_i-8KU_i)\); on \(Q\) use the exchanged formulas, \(q_i=KV_i\), \(p_i=\exp(L\alpha_i-8KV_i)\). The remaining active equations are
+\textbf{The limiting equations.} Put \(L=\log(1/a)\), \(K=L/a\), and adjoin field variables \(\alpha=Wq/K,\ \beta=Zp/K\). At \(i\in P\) set \(p_i=KU_i\), \(q_i=\exp(L\beta_i-8KU_i)\); on \(Q\) use the exchanged formulas, \(q_i=KV_i\), \(p_i=\exp(L\alpha_i-8KV_i)\). The remaining active equations are
 \[
  \alpha_i-\{\log(KU_i)+8q_i\}/L=0\ (i\in P),\quad
  \beta_i-\{\log(KV_i)+8p_i\}/L=0\ (i\in Q).
 \]
 On a fixed small neighborhood where the active \(U,V\) stay positive, these converge in \(C^1\) to \(\alpha_P=\mathbf1,\,\beta_Q=\mathbf1\): the tiny coordinates and derivatives decay faster than any power of \(K\), and \(\log K=L+\log L\).
 
-For an inactive index the limiting fields are positive. Choose a compact neighborhood with both fields in \([c,C]\), \(c>0\); restrict a chosen dominant field to at most \(1-\gamma\) for some \(\gamma>0\). The neutral branch follows from the contraction
+\textbf{Inactive coordinates.} For an inactive index the limiting fields are positive. Choose a compact neighborhood with both fields in \([c,C]\), \(c>0\); restrict a chosen dominant field to at most \(1-\gamma\) for some \(\gamma>0\). The neutral branch follows from the contraction
 \[
   (p_i,q_i)\mapsto ((L\beta_i-\log q_i)/8,\ (L\alpha_i-\log p_i)/8)
 \]
-on \([cL/16,CL/4]^2\) at large \(L\) (increase \(C\) to at least 1). The derivative norm is \(O(1/L)\); both coordinates and their field derivatives are \(O(L)\). In the \(p\)-dominant branch use the map
+on \([cL/16,CL/4]^2\) at large \(L\) (increase \(C\) to at least 1). The derivative norm is \(O(1/L)\); both coordinates and their field derivatives are \(O(L)\).
+
+In the \(p\)-dominant branch use the map
 \[
  q_i\mapsto \exp(L\beta_i-8\exp(L\alpha_i-8q_i))
 \]
 on \([0,\exp(LC-4e^{Lc})]\); it is a contraction for large \(L\), and implicit differentiation gives \(p_i\sim e^{L\alpha_i}\), \(q_i\to0\) and vanishing scaled field derivatives for both coordinates after division by \(K\). Indeed, \(p_i\le e^{L(1-\gamma)}\), its field derivatives are \(O(Le^{L(1-\gamma)})\), and those of the tiny coordinate are exponentially smaller. The other dominant branch exchanges the players. All inactive coordinates thus tend to zero in \(C^1\) after scaling by \(K\).
 
-The remaining field and active equations now converge in \(C^1\) to the affine system
+% EXPOSITION-BEGIN inactive-modes
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\small
+\begin{tabular}{lll}
+Mode at an inactive index & Condition & Coordinate scales\\ \hline
+Neutral & Always in this construction & Both of order \(L\)\\
+\(p\)-dominant & \(\alpha_i^*<1\) & \(p_i\sim e^{L\alpha_i}\), \(q_i\to0\)\\
+\(q\)-dominant & \(\beta_i^*<1\) & \(q_i\sim e^{L\beta_i}\), \(p_i\to0\)
+\end{tabular}\par
+\smallskip
+\textbf{Inactive-mode table.} In each counted mode both coordinates vanish after division by \(K\). The conditions in the middle column are for the admissible support construction, not a bound for the unscaled equations.
+\end{minipage}\end{center}
+% EXPOSITION-END inactive-modes
+\textbf{Persistence of the branches.} The remaining field and active equations now converge in \(C^1\) to the affine system
 \[
  \alpha=W_{:Q}V,\quad \beta=Z_{:P}U,\quad
  \alpha_P=\mathbf1,\quad \beta_Q=\mathbf1.
 \]
-Its derivative is invertible by elimination of the two cross matrices. Multiplication by the inverse of that derivative gives a contraction around the affine root for sufficiently large \(L\). The eliminated field and local coordinate equations have invertible derivatives, so the resulting original module solutions are regular. Their active supports separate different pairs \(P,Q\); within a pair the inactive solution types separate by distinct growth (order \(L\) in both coordinates, or one much larger and the other tending to zero). The bounded family is separate from all active supports.
+Its derivative is invertible by elimination of the two cross matrices. Multiplication by the inverse of that derivative gives a contraction around the affine root for sufficiently large \(L\). The eliminated field and local coordinate equations have invertible derivatives, so the resulting original module solutions are regular.
 
-The rational certificate for \(k=6\) accounts for the module branches below. The standard-library verifier checks all 140 ordered support pairs by rational Gaussian elimination and integer determinant arithmetic.
+Their active supports separate different pairs \(P,Q\); within a pair the inactive solution types separate by distinct growth (order \(L\) in both coordinates, or one much larger and the other tending to zero). The bounded family is separate from all active supports.
+
+For \(k=6\), the verifier checks all 140 ordered nonempty disjoint pairs with \(|P|=|Q|\) by exact arithmetic. The 602 pairs in Section~\ref{sec:exact} include unequal sizes.
 
 \begin{center}
 \begin{tabular}{lrrrrr}
@@ -86,11 +117,29 @@ Six-coordinate module & 729 & 822 & 237 & 17 & 1805\\
 \end{center}
 
 These are certified limiting branches, not approximate roots of a large game.
-The separate seven-action witness is discussed in Section~\ref{sec:reference}.
+The separate seven-action witness is discussed in Section~\ref{sec:normalized}.
 \section{Shared reference action}
 \label{sec:reference}
 The shared reference-action idea is the slack-pinning construction of Bešević \cite[Theorem 5.2]{be}; we apply it to the directed module above.
-For each \(n\), combine \(r\) copies of the six-coordinate directed module and \(s\) scalar modules by block diagonal interactions \(C,D\), giving at least \(1805^r3^s\) regular roots. For fixed small \(\epsilon>0\), put \(x_i=\epsilon p_i,\ y_j=\epsilon q_j\) on the nonreference actions; the rest of each probability is the common reference coordinate. Payoff differences against the reference action have constant term \(\log\epsilon\) and interactions \(C_{ij}/\epsilon\) for the row player and \(D_{ji}/\epsilon\) for the column player. The resulting equations in positive variables are
+For each \(n\), combine \(r\) copies of the six-coordinate directed module and \(s\) scalar modules by block diagonal interactions \(C,D\), giving at least \(1805^r3^s\) regular roots. Figure~\ref{fig:shared-reference} shows the block structure and the two remaining probability masses.
+
+\begin{figure}[!ht]
+\centering
+\begingroup\small
+\setlength{\fboxsep}{4pt}
+\(\begin{array}{c@{\quad}c@{\qquad}c}
+\fbox{\(\begin{array}{c}q_1 \xrightarrow{C_1} p_1\\ p_1 \xrightarrow{D_1} q_1\end{array}\)}
+ & \cdots &
+\fbox{\(\begin{array}{c}q_b \xrightarrow{C_b} p_b\\ p_b \xrightarrow{D_b} q_b\end{array}\)}\\[5pt]
+\multicolumn{3}{c}{\mbox{One reference action per player}}\\[3pt]
+\multicolumn{3}{c}{x_0=1-\epsilon\sum_i p_i,\qquad y_0=1-\epsilon\sum_j q_j}
+\end{array}\)
+\endgroup
+\caption{Block-diagonal interactions on the nonreference actions. Here \(b=r+s\) and \(p_j,q_j\) in the boxes denote block vectors; the sums below run over all nonreference coordinates. The arrows show the two directions of payoff influence within each block. Each player uses one reference action for all blocks.}
+\label{fig:shared-reference}
+\end{figure}
+
+For fixed small \(\epsilon>0\), put \(x_i=\epsilon p_i,\ y_j=\epsilon q_j\) on the nonreference actions; the rest of each probability is the common reference coordinate. Payoff differences against the reference action have constant term \(\log\epsilon\) and interactions \(C_{ij}/\epsilon\) for the row player and \(D_{ji}/\epsilon\) for the column player. The resulting equations in positive variables are
 \[
  \log p_i-\log(1-\epsilon\textstyle\sum_h p_h)=(Cq)_i,\qquad
  \log q_j-\log(1-\epsilon\textstyle\sum_h q_h)=(Dp)_j .
@@ -117,11 +166,27 @@ For a sequence of roots as \(a\to0^+\), bounded coordinates have positive limits
 \]
 and the analogous inequality holds on exchanging the two players. The variables \(U=a p_*,V=a q_*\) both tend to infinity. In the two inequalities \(\log p_*=L+\log U\), \(\log q_*=L+\log V\), so \(M=\max(U,V)\le C_0(L+\log M)\) for a fixed \(C_0\) and thus \(M=O(L)\); the other inequalities give \(U,V\ge c_0 L\) for some \(c_0>0\).
 
-Extract scaled limits \(p/K,q/K\) and take their nonempty positive supports \(P,Q\). These are disjoint because each positive scaled coordinate forces an exponentially small opponent coordinate. Dividing the active equations by \(L\) gives the inverse-one equations and hence the admissible balanced pair. At each inactive index the limiting fields are positive. The scalar-pair contractions already exhibited give the neutral and two dominant roots even without subcriticality for the unscaled equations. They exhaust the possibilities: eliminating \(q_i\) gives a scalar equation whose derivative after multiplication by \(p_i\) is \(1-64e^{L\beta_i}p_i e^{-8p_i}\), which has at most two zeros. A dominant branch with limiting field greater than one contradicts vanishing after scaling by \(K\); ties are excluded. The reduced contraction then gives uniqueness for each limiting branch configuration. A sequence of extra roots would enter one of finitely many such neighborhoods, a contradiction.
+Extract scaled limits \(p/K,q/K\) and take their nonempty positive supports \(P,Q\). These are disjoint because each positive scaled coordinate forces an exponentially small opponent coordinate. Dividing the active equations by \(L\) gives the inverse-one equations and hence the admissible balanced pair.
+
+At each inactive index the limiting fields are positive. The scalar-pair contractions already exhibited give the neutral and two dominant roots even without subcriticality for the unscaled equations. They exhaust the possibilities: eliminating \(q_i\) gives a scalar equation whose derivative after multiplication by \(p_i\) is \(1-64e^{L\beta_i}p_i e^{-8p_i}\), which has at most two zeros. A dominant branch with limiting field greater than one contradicts vanishing after scaling by \(K\); ties are excluded. The reduced contraction then gives uniqueness for each limiting branch configuration. A sequence of extra roots would enter one of finitely many such neighborhoods, a contradiction.
 
 For the Nash identity, assign inactive indices in the \(p\)-dominant mode to \(S\) along with \(P\), and those in the \(q\)-dominant mode to \(T\) along with \(Q\). Normalize the inverse-one vectors. Their support equations say they are mutual best responses; the subcritical inequalities say all excluded actions in \(S,T\) are strictly worse. Conversely, every listed subgame is nondegenerate: a set of best replies larger than the opposing support would contradict an overdetermined cross system after rescaling by its positive best payoff. Thus, each Nash equilibrium has balanced supports with strict excluded-action inequalities, and recovers precisely one branch configuration. The archive has two exact checks: one tests all \(602\) ordered disjoint support pairs for the six-coordinate witness, and another enumerates Nash equilibria over all \(602\) disjoint subgames, independently recovering \(1076\).
 \end{proof}
 
+% EXPOSITION-BEGIN exact-count-route
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\small
+\begin{tabular}{p{0.25\linewidth}p{0.63\linewidth}}
+Limit of a root sequence & How the exact count records it\\ \hline
+Bounded coordinates & A scalar-product root; its continuation is unique.\\
+Unbounded maxima & Extract disjoint active supports; each admissible support and inactive-mode choice corresponds to a Nash equilibrium of the associated subgame.
+\end{tabular}\par
+\smallskip
+\textbf{Exhaustion map.} The upper and lower bounds meet because the proof both constructs these branches and rules out any other limiting regime under the theorem's hypotheses.
+\end{minipage}\end{center}
+% EXPOSITION-END exact-count-route
+\Needspace{10\baselineskip}
 \subsection{Exponential ceiling for the restricted class}
 Let \(J_k\) be the largest exact module count in Theorem~\ref{thm:exact}. An equilibrium of a disjoint \(s\)-by-\(t\) subgame gives a vertex of each of the two best-response polytopes \(\{u\ge0:Z_{T,S}u\le\mathbf1\}\) and \(\{v\ge0:W_{S,T}v\le\mathbf1\}\). The inverse-one system gives a vertex, and strict inequalities away from the support ensure that the vertex uniquely determines both supports and the other strategy. The origin is not an equilibrium. By duality and the Upper Bound Theorem \cite{mcm}, the subgame count is at most \(\min(V(s,s+t),V(t,s+t))-1\), where \(V(d,h)\) is the number of facets of the \(d\)-dimensional cyclic polytope on \(h\) vertices. The exact sum of these bounds and \(3^6\) gives \(J_6\le2111\), verified by the subgame replay.
 
@@ -136,12 +201,17 @@ There are at most \(\binom{k}{h}2^h\) ordered disjoint pairs covering \(h\) labe
 \]
 This is a ceiling for generic weakly coupled modules, not for arbitrary logit equilibria.
 
+% EXPOSITION-BEGIN keep-heading-exact
+\Needspace{8\baselineskip}
+% EXPOSITION-END keep-heading-exact
 \section{Exact normalized count and a rational seven-action witness}
 \label{sec:normalized}
 Fix a sufficiently small positive \(a\), set \(C=-8I+aW,D=-8I+aZ\), and let \(E\) be the number of positive module roots. Suppose the ordinary game \((C,D^{\mathsf T})\) is nondegenerate, with invertible active equal-payoff systems and nonzero equilibrium payoffs. The shared-reference construction in Section~\ref{sec:reference} now has an exact count for sufficiently small \(\epsilon>0\).
 
 \begin{theorem}[Reference-boundary contribution]
-All logit equilibria of the normalized game are regular. Their number is \[E+\operatorname{NE}_{++}(C,D^{\mathsf T}).\] The subscript restricts the Nash count to equilibria with two positive payoffs. For the six-coordinate witness and successively sufficiently small \(a\) and \(\epsilon\), the exact count is \(1805+56=1861\). The archive also specifies a single rational \(7\times7\) game certified to have at least \(1861\) regular equilibria.
+All logit equilibria of the normalized game are regular. Their number is \[E+\operatorname{NE}_{++}(C,D^{\mathsf T}).\] The subscript restricts the Nash count to equilibria with two positive payoffs.
+
+\textbf{Exact count in the normalized family.} For the six-coordinate witness and successively sufficiently small \(a\) and \(\epsilon\), the exact count is \(1805+56=1861\). \par\textbf{Lower bound at a fixed rational parameter.} The archive specifies a single rational \(7\times7\) game certified to have at least \(1861\) regular equilibria.
 \end{theorem}
 
 \begin{proof}
@@ -149,10 +219,25 @@ Let \(x_0,y_0\) be the reference masses. The scaled equations are \(\log p=Cq+\l
 
 Conversely, let \(i_0\) be an active action of a positive-payoff Nash equilibrium. In a neighborhood of that pair, enforce active score equalities with the correction \(-\epsilon\log(x_i/x_{i_0})\); write each inactive coordinate as \(x_{i_0}\exp((C_i-C_{i_0})y/\epsilon)\). For the reference coordinate use \(x_{i_0}\epsilon^{-1}\exp(-C_{i_0}y/\epsilon)\). Impose the corresponding column equations and both normalizations. The inactive exponential terms and their derivatives vanish at \(\epsilon=0\) because every gap and the active payoff are strictly positive. The limiting Jacobian is invertible by elimination of identity inactive rows and then the two active equal-payoff systems. Each Nash equilibrium contributes exactly one regular branch. Compactness of the original probability simplices and the preceding subsequence analysis exclude extra branches.
 
-For the displayed witness the ordinary Nash support test contains \(1572\) overdetermined minors and \(923\) balanced support pairs. It finds \(57\) ordinary Nash equilibria, \(56\) with both payoffs positive. All relevant determinant polynomials in \(a\) have integral coefficients, degree at most eight, and coefficient norm at most \(8!\,1000^8\); thus for \(0<a\le10^{-50}\) their leading nonzero powers determine the signs. The archive gives independently computed Bareiss and fraction-elimination receipts and the quantitative contraction bounds for the explicit rational parameters. In that certificate the \(1805\) interior branches have both reference masses greater than \(1/2\), and each of the \(56\) additional roots has both reference masses less than \(1/2\), so the lower bound counts distinct roots. The exact successive-limit conclusion does not assert an exact total at the displayed rational parameter. The full quantitative certificate for that parameter is in Section~\ref{sec:quantitative-certificate}.
+\textbf{The Nash support count.} For the displayed witness the ordinary Nash support test contains \(1572\) overdetermined minors and \(923\) balanced support pairs. It finds \(57\) ordinary Nash equilibria, \(56\) with both payoffs positive. All relevant determinant polynomials in \(a\) have integral coefficients, degree at most eight, and coefficient norm at most \(8!\,1000^8\); thus for \(0<a\le10^{-50}\) their leading nonzero powers determine the signs.
+
+\textbf{The fixed rational certificate.} The archive gives independently computed Bareiss and fraction-elimination receipts and the quantitative contraction bounds for the explicit rational parameters. In that certificate the \(1805\) interior branches have both reference masses greater than \(1/2\), and each of the \(56\) additional roots has both reference masses less than \(1/2\), so the lower bound counts distinct roots. The exact successive-limit conclusion does not assert an exact total at the displayed rational parameter. The full quantitative certificate for that parameter is in Section~\ref{sec:quantitative-certificate}.
 \end{proof}
 
-\section{Directional growth at arbitrary positive aspect ratios}
+% EXPOSITION-BEGIN normalized-regimes
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\small
+\begin{tabular}{@{}lcr@{}}
+Branch source & Both reference masses & Count\\ \hline
+Module branches & \(>1/2\) & \(1805\)\\
+Nash branches (two positive payoffs) & \(<1/2\) & \(56\)
+\end{tabular}\par
+\smallskip
+\textbf{Two disjoint regions.} The mass inequalities are a separation test for the fixed witness. They do not prove that the two rows exhaust all its equilibria.
+\end{minipage}\end{center}
+% EXPOSITION-END normalized-regimes
+\section{Directional growth at positive aspect ratios}
 Let \(M(k,\ell)\) be the maximum regular positive root count for rectangular systems \(\log p=c+Cq,\ \log q=d+Dp\) on \(k\) and \(\ell\) coordinates. Let \(R(k,\ell)\) denote the maximum regular logit count; its uniform finiteness follows, for example, from \cite[Theorem 2.2]{be}.
 
 \begin{theorem}[Directional growth]
@@ -172,12 +257,45 @@ exists. It is symmetric, positively homogeneous, monotone and concave on the pos
 \begin{proof}
 Shared-reference normalization proves \(M(k,\ell)\le R(k+1,\ell+1)\); the proof applies also to nonzero biases. Conversely, write \(p=sx,q=ty\) with normalized \(x,y\), and add \(H(1-\sum_jq_j)\) and \(H(1-\sum_i p_i)\) respectively to both log-affine fields of a bimatrix game. The normalized conditional equations are \(x=\operatorname{softmax}(tAy)\), \(y=\operatorname{softmax}(sB^{\mathsf T}x)\). The two remaining equations are \(\log s=\log\sum_i e^{t(Ay)_i}+H(1-t)\) and its column analogue. After division by \(H\) they tend to \(s=t=1\), with an invertible mass Jacobian and the original regular response equations. Continuation for large \(H\) therefore gives \(R(k,\ell)\le M(k,\ell)\). Independent blocks multiply \(M\), and padding with a zero-interaction coordinate preserves the count.
 
-Set \(f(k,\ell)=\log M(k,\ell)\) and \(F(t)=f(\lfloor t\alpha\rfloor,\lfloor t\beta\rfloor)\) where the floors are positive. Monotonicity and block products give \(F(t)\ge\lfloor t/u\rfloor F(u)\) for each fixed such \(u\le t\). Thus, the extended limit of \(F(t)/t\) is the supremum of \(F(u)/u\). For any positive integer pair \(k,\ell\), use \(u=\max(k/\alpha,\ell/\beta)\); this and the floor inequalities in the converse direction yield the stated variational form. The two normalization inequalities squeeze the logarithmic count for \(R\) between \(F(t-h)\) and \(F(t)\) for a fixed \(h\) with \(h\alpha,h\beta\ge1\). Exchange of the players gives symmetry, rescaling gives homogeneity, and adding floor pairs gives superadditivity, hence concavity. Comparison with the smaller and larger square directions gives the finite-or-infinite dichotomy. Superadditivity applied to \((\alpha,\beta)\) and \((\beta,\alpha)\) gives the upper inequality; the six-coordinate module and monotonicity give the stated lower one.
+Set \(f(k,\ell)=\log M(k,\ell)\) and \(F(t)=f(\lfloor t\alpha\rfloor,\lfloor t\beta\rfloor)\) where the floors are positive. Monotonicity and block products give \(F(t)\ge\lfloor t/u\rfloor F(u)\) for each fixed such \(u\le t\). Thus, the extended limit of \(F(t)/t\) is the supremum of \(F(u)/u\). For any positive integer pair \(k,\ell\), use \(u=\max(k/\alpha,\ell/\beta)\); this and the floor inequalities in the converse direction yield the stated variational form.
+
+The two normalization inequalities squeeze the logarithmic count for \(R\) between \(F(t-h)\) and \(F(t)\) for a fixed \(h\) with \(h\alpha,h\beta\ge1\). Exchange of the players gives symmetry, rescaling gives homogeneity, and adding floor pairs gives superadditivity, hence concavity. Comparison with the smaller and larger square directions gives the finite-or-infinite dichotomy. Superadditivity applied to \((\alpha,\beta)\) and \((\beta,\alpha)\) gives the upper inequality; the six-coordinate module and monotonicity give the stated lower one.
 \end{proof}
 
+% EXPOSITION-BEGIN block-worked-example
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\small
+\begin{tabular}{lrrr}
+Blocks used & Six-coordinate & Scalar & Certified lower count\\ \hline
+\(7\) actions & \(1\) & \(0\) & \(1805\)\\
+\(8\) actions & \(1\) & \(1\) & \(5415\)\\
+\(13\) actions & \(2\) & \(0\) & \(3{,}258{,}025\)
+\end{tabular}\par
+\smallskip
+\textbf{Block-product example.} Theorem 1 adds one shared reference action to the block sizes. The seven-action row illustrates that product bound; the separate witness in the preceding section gives the stronger lower bound at size seven.
+\end{minipage}\end{center}
+% EXPOSITION-END block-worked-example
+% EXPOSITION-BEGIN keep-heading-quantitative
+\Needspace{10\baselineskip}
+% EXPOSITION-END keep-heading-quantitative
 \section{Quantitative certificate for the rational seven-action game}\label{sec:quantitative-certificate}
 Explicit quantitative estimates certify a rational seven-action bimatrix game with at least \(1861\) regular logit equilibria. The estimates separate bounded module solutions, solutions with nonempty active supports, and solutions near ordinary Nash equilibria. All rational data and exact replay scripts are supplied with the article.
 
+% EXPOSITION-BEGIN certificate-route
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\small
+\begin{tabular}{p{0.23\linewidth}p{0.66\linewidth}}
+Box source & What the certificate checks\\ \hline
+Bounded products & Residual and derivative margins on disjoint scalar-product boxes.\\
+Escaping supports & Inverse-one data, subcritical fields and contraction of the reduced map.\\
+Nash boundary & Exact support determinants and contraction in full probability coordinates.
+\end{tabular}\par
+\smallskip
+\textbf{Certificate map.} The first two rows account for the module branches; the last row accounts for the additional boundary roots. Distinctness and regularity are checked in the estimates below.
+\end{minipage}\end{center}
+% EXPOSITION-END certificate-route
 \subsection{Exact rational input}
 Let \(N=10^{13},H=100N,a=2^{-N},\epsilon=2^{-H}\), and \(L=N\log2\), \(K=L/a\). With the integer matrices \(W,Z\) in the witness file, write \(C=-8I+aW,D=-8I+aZ\). Put
 \[
